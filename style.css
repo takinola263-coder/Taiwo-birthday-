@@ -1,0 +1,163 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 1. STATIC BACKGROUND (Saves phone battery/CPU) */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    min-height: 100vh;
+    padding-bottom: 50px;
+    overflow-x: hidden;
+    /* Using a simple, beautiful dark gradient that doesn't move */
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+}
+
+/* 2. NEON GLOW (Reduced to 3 layers instead of 7) */
+header {
+    text-align: center;
+    padding: 60px 20px 40px;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    /* Simplified shadow for better performance */
+    text-shadow: 0 0 10px #fff, 0 0 20px #e94560, 0 0 30px #e94560;
+    animation: neonPulse 2s infinite alternate;
+}
+
+@keyframes neonPulse {
+    from { opacity: 1; }
+    to { opacity: 0.7; text-shadow: 0 0 5px #fff, 0 0 15px #e94560, 0 0 25px #e94560; }
+}
+
+header h2 {
+    font-size: 2.5rem;
+    color: #a9a9a9;
+    margin-bottom: 15px;
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #f1f1f1;
+    font-style: italic;
+}
+
+.message {
+    max-width: 800px;
+    margin: 0 auto 50px;
+    text-align: center;
+    padding: 0 20px;
+    line-height: 1.6;
+    font-size: 1.2rem;
+}
+
+/* 3. 3D POP-IN GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.photo-card {
+    background-color: #0f3460;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    height: 350px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: popIn 0.6s ease forwards;
+}
+
+/* Staggered delays */
+.photo-card:nth-child(1) { animation-delay: 0.1s; }
+.photo-card:nth-child(2) { animation-delay: 0.2s; }
+.photo-card:nth-child(3) { animation-delay: 0.3s; }
+.photo-card:nth-child(4) { animation-delay: 0.4s; }
+.photo-card:nth-child(5) { animation-delay: 0.5s; }
+.photo-card:nth-child(6) { animation-delay: 0.6s; }
+.photo-card:nth-child(7) { animation-delay: 0.7s; }
+.photo-card:nth-child(8) { animation-delay: 0.8s; }
+.photo-card:nth-child(9) { animation-delay: 0.9s; }
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+/* Simplified Hover Effect (No 3D tilt to save CPU) */
+.photo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(233, 69, 96, 0.5);
+    z-index: 10;
+}
+
+.photo-card:hover img {
+    transform: scale(1.05);
+}
+
+/* 4. FLOATING EMOJIS */
+.balloons {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -50px;
+    font-size: 2.5rem;
+    opacity: 0;
+    animation: floatUp 15s linear infinite; /* Slowed down to save CPU */
+}
+
+.balloon:nth-child(1) { left: 10%; animation-duration: 12s; animation-delay: 0s; }
+.balloon:nth-child(2) { left: 25%; animation-duration: 15s; animation-delay: 3s; }
+.balloon:nth-child(3) { left: 45%; animation-duration: 14s; animation-delay: 6s; }
+.balloon:nth-child(4) { left: 65%; animation-duration: 16s; animation-delay: 2s; }
+.balloon:nth-child(5) { left: 80%; animation-duration: 13s; animation-delay: 8s; }
+.balloon:nth-child(6) { left: 95%; animation-duration: 17s; animation-delay: 4s; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+footer {
+    text-align: center;
+    margin-top: 60px;
+    color: #a9a9a9;
+}
+
+@media (max-width: 600px) {
+    header h1 { font-size: 2.5rem; }
+    header h2 { font-size: 1.8rem; }
+    .photo-card { height: 300px; }
+}
